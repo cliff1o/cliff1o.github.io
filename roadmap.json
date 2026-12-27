@@ -52,7 +52,14 @@
                           {
                             "id": "5f926937-04da-45dc-b0e3-c56f0edc392d",
                             "name": "Audio Mixer",
-                            "done": false
+                            "done": false,
+                            "subtasks": [
+                              {
+                                "id": "a9e585d9-d916-4052-a3e5-2dc35e079a10",
+                                "name": "解決多人掃射爆音同削波問題",
+                                "done": false
+                              }
+                            ]
                           }
                         ]
                       }
