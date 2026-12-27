@@ -20,13 +20,17 @@
                 "subtasks": [
                   {
                     "name": "生成自定義槍械 (FULL CONTROL)",
-                    "done": false
+                    "done": false,
+                    "id": "6585aabe-8a01-4e52-a427-550e0f8f36be"
                   }
-                ]
+                ],
+                "id": "79d755c0-60cf-426b-898e-d3ad851637ee"
               }
-            ]
+            ],
+            "id": "8fe4dc44-1781-4bd5-97c7-9465d5e27641"
           }
-        ]
+        ],
+        "id": "bc5034e4-2900-4322-b44d-c16614f5fe5e"
       }
     ]
   },
@@ -43,17 +47,21 @@
         "tasks": [
           {
             "name": "設計目標同里程碑版面",
-            "done": true
+            "done": true,
+            "id": "fd189657-c829-4627-80c5-75329fbe12dd"
           },
           {
             "name": "自動計算進度同顯示下一步",
-            "done": true
+            "done": true,
+            "id": "46bd53f7-7a52-47a2-aee3-a1fed89769a0"
           },
           {
             "name": "確認 GitHub Pages 公開連結可以開啟",
-            "done": true
+            "done": true,
+            "id": "5d4b1aec-7359-4f2d-a171-c9aaf6ae4b32"
           }
-        ]
+        ],
+        "id": "fe9b4d51-11d1-4e7e-873f-4ce0ad8c8be2"
       },
       {
         "name": "02　開始記錄開發工作",
@@ -61,13 +69,16 @@
         "tasks": [
           {
             "name": "加入第一個開發項目同交付目標",
-            "done": false
+            "done": false,
+            "id": "4ea6d97c-d024-4f83-b71b-008258edae54"
           },
           {
             "name": "將目標拆成可以逐項完成嘅任務",
-            "done": false
+            "done": false,
+            "id": "10f35815-7526-46f3-94f8-ca78808c930e"
           }
-        ]
+        ],
+        "id": "d3a5fd74-e6d5-4720-8d90-9812719a69f4"
       }
     ]
   }
