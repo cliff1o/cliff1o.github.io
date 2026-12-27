@@ -41,6 +41,11 @@
                         "done": false,
                         "state": "dev",
                         "brief": "槍火"
+                      },
+                      {
+                        "id": "6f9f61a3-ef56-48ef-bcd0-43b96d1d0641",
+                        "name": "Weapon Audio Event",
+                        "done": false
                       }
                     ]
                   }
