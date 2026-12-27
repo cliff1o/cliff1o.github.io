@@ -33,7 +33,14 @@
                   {
                     "id": "83e0ae56-5a40-49c1-be84-5f53d7e6d784",
                     "name": "Weapon System",
-                    "done": false
+                    "done": false,
+                    "subtasks": [
+                      {
+                        "id": "cf2e2dba-520f-40e4-b7ed-410978963f9b",
+                        "name": "Weapon Fire Event",
+                        "done": false
+                      }
+                    ]
                   }
                 ]
               }
