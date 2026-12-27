@@ -39,7 +39,8 @@
                         "id": "cf2e2dba-520f-40e4-b7ed-410978963f9b",
                         "name": "Weapon Fire Event",
                         "done": false,
-                        "state": "dev"
+                        "state": "dev",
+                        "brief": "槍火"
                       }
                     ]
                   }
