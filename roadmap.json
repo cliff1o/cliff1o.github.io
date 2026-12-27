@@ -31,7 +31,8 @@
             "name": "Client",
             "done": false
           }
-        ]
+        ],
+        "brief": "支援 PC / Mobile 版\n- Classic  (rehlds server) \n- Modern (Xash3D)"
       }
     ]
   },
