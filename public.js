@@ -68,5 +68,5 @@ function draw(){
 }
 window.addEventListener('resize',draw)
 
-fetch('roadmap.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v;render();notice.textContent=''}).catch(()=>notice.textContent='載入失敗，請重新整理')
+fetch('roadmap.json?v=9c1cb84',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v;render();notice.textContent=''}).catch(()=>notice.textContent='載入失敗，請重新整理')
 })()
