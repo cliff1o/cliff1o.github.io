@@ -8,7 +8,19 @@ function el(p,tag,text='',cls=''){
 }
 function btn(p,text,fn,cls=''){const b=el(p,'button',text,cls);b.onclick=fn;return b}
 const states={pending:'Pending',dev:'In Development',review:'In Review',blocked:'Blocked',completed:'Completed'}
-function stateOf(o){return o.done?'completed':Object.hasOwn(states,o.state)&&o.state!=='completed'?o.state:'pending'}
+function kids(o){return o.tasks||o.subtasks||[]}
+function autoDev(o){const a=kids(o);return !o.done&&a.some(c=>c.done||stateOf(c)==='dev')}
+function normalize(o){
+ const a=kids(o)
+ if(!a.length)return
+ a.forEach(normalize)
+ const was=o.done
+ o.done=a.every(c=>c.done)
+ if(was||o.done)delete o.state
+}
+function refreshTree(){data.forEach(g=>g.steps.forEach(normalize))}
+function stateOf(o){return o.done?'completed':autoDev(o)?'dev':Object.hasOwn(states,o.state)&&o.state!=='completed'?o.state:'pending'}
+
 function pick(items=[]){return ['dev','review','pending','blocked'].map(k=>items.find(o=>stateOf(o)===k)).find(Boolean)}
 function badge(p,o,m){
  const k=stateOf(o)
@@ -23,6 +35,7 @@ function mark(p,obj,m,next){
 function count(arr){return arr.filter(x=>x.done).length}
 function pathOf(t){return t?[t.name,...pathOf(pick(t.subtasks))]:[]}
 function render(){
+ refreshTree()
  const tabs=$('#tabs'),projects=$('#projects');tabs.replaceChildren();projects.replaceChildren()
  $('#stats').textContent=data.length+' 個項目'
  ;['全部',...data.map(g=>g.name)].forEach((n,i)=>btn(tabs,n,()=>{filter=i-1;render()},filter===i-1?'active':''))
