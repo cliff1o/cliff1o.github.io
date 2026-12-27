@@ -15,7 +15,14 @@
               {
                 "id": "853b5b64-9139-40a7-860e-8b66dfb03af0",
                 "name": "Rehlds",
-                "done": false
+                "done": false,
+                "subtasks": [
+                  {
+                    "id": "d4aea687-dfbb-4c42-a066-cd1c77d0da4e",
+                    "name": "Adapter",
+                    "done": false
+                  }
+                ]
               },
               {
                 "id": "7eb28866-c20a-4836-87ed-3923535b3363",
