@@ -51,7 +51,7 @@ function render(){
  el(board,'aside',next?'下一步　'+next.name+(first?'　›　'+pathOf(first).join('　›　'):''):'✓ 全部完成')
  g.steps.forEach(m=>{
  const graph=el(board,'div','','graph'),left=el(graph,'section'),row=el(left,'div','','row')
- el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name');badge(left,m,null)
+ el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name');if(m.brief){const p=el(left,'p',m.brief);p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:10px 0 0;line-height:1.6'}badge(left,m,null)
  el(left,'small',count(m.tasks)+' / '+m.tasks.length+' Tasks')
  if(m.tasks.length){const list=el(graph,'div','','fork');m.tasks.forEach(t=>branch(list,t,m,t===first))}
  if(m.tasks.length)graph.append(document.createElementNS('http://www.w3.org/2000/svg','svg'))
