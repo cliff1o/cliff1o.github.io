@@ -103,11 +103,11 @@
     "steps": [
       {
         "name": "Zombie Mode",
-        "done": true,
+        "done": false,
         "tasks": [
           {
             "name": "武器系統",
-            "done": true,
+            "done": false,
             "subtasks": [
               {
                 "name": "研究槍械代碼",
@@ -116,6 +116,11 @@
                 "id": "79d755c0-60cf-426b-898e-d3ad851637ee",
                 "brief": "第一把槍械原型\nV模, W模, 擊殺HUD, 自定義para (recoil , dmg, spread 等)",
                 "state": "completed"
+              },
+              {
+                "id": "e0e0c367-a3bc-4637-aaf8-691c397d560f",
+                "name": "Generic Base",
+                "done": false
               }
             ],
             "id": "8fe4dc44-1781-4bd5-97c7-9465d5e27641"
