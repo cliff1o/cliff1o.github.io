@@ -7,9 +7,22 @@
 .board{padding:20px;overflow:auto}.graph,.tree{display:flex;align-items:center;gap:48px;width:max-content;min-width:0;max-width:none}.graph{padding:34px 8px 20px;position:relative}.fork{display:flex;flex-direction:column;gap:26px}.node,.graph section{flex:none;width:clamp(220px,19vw,265px);padding:16px;margin:0;min-height:0;overflow-wrap:anywhere;background:white;border:1px solid var(--line);box-shadow:0 1px 2px #1727390a}.node{border-radius:8px}.node .row,.graph .row{gap:7px}.node .row:not(:first-child):not(:empty){margin-top:10px}.graph .actions{margin-top:12px;gap:6px}.graph .actions button{padding:4px 6px;font-size:12px}.graph .name{min-width:0}.graph svg{display:block}.focus{color:#885500}.graph .actions button:first-child{color:#0969da}.graph .actions button:nth-child(2){color:#6741ab;background:#f7f4ff}.graph section small{display:block;margin-top:9px}main{width:min(1500px,96%)}.board+.board{border-top:1px solid #ddd}
 .state{display:inline-block;width:auto;max-width:100%;font:600 12px/1.5 system-ui;border-radius:20px;border:1px solid transparent;padding:3px 10px;margin-top:10px}.state.pending{background:#eef1f5;color:#455366}.state.dev{background:#ddedff;color:#0759b1}.state.review{background:#f0e6ff;color:#6b32af}.state.blocked{background:#ffebe9;color:#b4232b}.state.completed{background:#dafbe1;color:#116329}select.state{cursor:pointer;border-color:#182d451a}select.state:focus-visible{outline:2px solid #0969da}select.state option{background:white;color:#24292f}.node .row .state{margin:0}.graph section .state{display:block;width:fit-content}
 .board{overflow:visible;padding:16px}.tools{gap:5px;border-top:1px solid #d1d9e0;padding:12px 0 8px}.tools button{min-width:34px;min-height:34px;padding:4px 9px}.tools b{min-width:50px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.tools small{margin-left:auto;font-size:12px}.viewport{position:relative;overflow:auto;max-height:70vh;cursor:grab;overscroll-behavior-x:contain;overflow-anchor:none;scrollbar-width:thin}.viewport.moving,.viewport.moving *{cursor:grabbing!important}.canvas{overflow:hidden;position:relative;user-select:none}.canvas .graph{position:absolute;top:0;transform-origin:0 0}.viewport select,.viewport button{cursor:pointer}.viewport button:disabled,.viewport select:disabled{cursor:default}@media(max-width:600px){.board{padding:10px}.tools small{display:none}.tools button{padding:4px 6px}}
+.graph .node,.graph section{width:clamp(260px,21vw,310px);padding:16px 17px 12px;border-color:#d4dce6;box-shadow:0 2px 5px #1f38540a;border-radius:12px}
+.graph section{border-top-left-radius:0}
+.graph .node:has(>.row .next),.graph section:has(.next){border-color:#d9bb7c;box-shadow:0 2px 7px #9964090c}
+.graph .row .name{font-size:16px;line-height:1.4;color:#182332}
+.graph .node>p,.graph section>p{color:#566477;line-height:1.5}
+.graph .node>.row:first-child{gap:9px}
+.graph .node>.row:first-child button[aria-expanded]{background:#f5f7fa!important;color:#4a607a!important;border:none}
+.graph .node>.row:not(:first-child):not(:empty){margin-top:13px}
+.graph .node .focus{order:3;margin-left:auto;color:#885304;background:#fff5d9;font-weight:600;font-size:12px;padding:3px 8px;border-radius:6px}
+.graph .node .row small:not(.focus){font-size:12px}
+.graph .node .row .state{order:-1}
+.graph .node .state,.graph section .state{border-radius:7px;padding:4px 7px;font-size:12px}
+.graph .node,.graph section{padding-bottom:16px}.graph .node .row .state{margin:0}.graph button:focus-visible{outline:2px solid #3176d6;outline-offset:2px}
 </style></head><body>
-<nav><b>◉　<a href="https://github.com/cliff1o">cliff1o</a>　 /　 Roadmap</b><button id="login" class="push">使用 GitHub 登入</button></nav>
+<nav><b>◉　<a href="https://github.com/cliff1o">cliff1o</a>　 /　 Roadmap</b></nav>
 <main><div class="row"><h1>開發進度</h1><small id="stats"></small></div><div id="tabs" class="row"></div><div id="notice" role="status">載入中…</div><div id="projects"></div></main>
 <footer>cliff1o · 公開開發手記<a class="push" href="https://github.com/cliff1o/cliff1o.github.io/commits/main/roadmap.json">更新紀錄 ↗</a></footer>
 
-<script src="public.js?v=camera1"></script></body></html>
+<script src="public.js?v=cards1"></script></body></html>

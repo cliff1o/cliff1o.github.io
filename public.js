@@ -1,8 +1,8 @@
 'use strict';
 (()=>{
-const $=s=>document.querySelector(s), notice=$('#notice'), login=$('#login')
+const $=s=>document.querySelector(s), notice=$('#notice')
 let data=[],filter=-1
-login.onclick=()=>location.assign('https://cliff1o-roadmap.lck97558.workers.dev/login')
+
 function el(p,tag,text='',cls=''){
  const node=document.createElement(tag);node.textContent=text;node.className=cls;p.append(node);return node
 }
