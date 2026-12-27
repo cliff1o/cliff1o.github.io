@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cliff1o · 開發手記</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:0 5% 60px;color:#e8edf6;background:#10141c;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{padding:25px 0;border-bottom:1px solid #303643}a,small,b{color:#80ebc2}a{text-decoration:none}small,nav,footer{font:14px monospace}h1{font-size:clamp(34px,6vw,56px);margin:6px 0}p,footer,s{color:#a1adc1}header{margin:50px 0 30px}strong{display:grid;place-items:center;min-width:96px;height:96px;background:radial-gradient(circle,#10141c 61%,transparent 63%),conic-gradient(#80ebc2 var(--p),#303748 0);border-radius:50%;font-size:23px}aside{background:#19332f;padding:18px 22px;border-left:3px solid #80ebc2;border-radius:6px}article{margin:22px 0;padding:22px;background:#191f2b;border:1px solid #303848;border-radius:16px}h2{font-size:21px;margin:6px 0 20px}summary{cursor:pointer;padding:12px 0}section{border-top:1px solid #323a48;padding:11px 0}em{float:right;font:14px monospace;color:#a1adc1}footer{margin-top:32px}body{overflow-wrap:anywhere}
+</style>
+<nav><b>&lt;/&gt; cliff1o</b><a href="https://github.com/cliff1o">GitHub ↗</a></nav>
+<header><div><small>DEV LOG / ROADMAP</small><h1>開發手記</h1>目標、里程碑同每一步進度</div><strong></strong></header>
+<aside></aside><main></main>
+<footer>cliff1o <a href="https://github.com/cliff1o/cliff1o.github.io/edit/main/plan.js">更新計劃 ↗</a></footer>
+<script src="plan.js"></script>
+<script>
+const all=plan.flatMap(g=>g.steps.flatMap(m=>m.tasks)),next=all.find(t=>!t[0]),count=a=>a.filter(t=>t[0]).length
+const ring=document.querySelector('strong')
+ring.textContent=all.length?Math.round(100*count(all)/all.length)+'%':'0%'
+ring.style.setProperty('--p',ring.textContent)
+function add(parent,tag,value){let e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
+const box=document.querySelector('aside')
+add(box,'b',next?'下一步':'全部完成 ✓')
+for(const g of plan){
+ const card=add(document.querySelector('main'),'article','')
+ add(card,'small','GOAL / '+String(plan.indexOf(g)+1).padStart(2,'0'))
+ add(card,'h2',g.title)
+ for(const m of g.steps){
+ const d=add(card,'details',''),s=add(d,'summary','')
+ add(s,'em',count(m.tasks)+' / '+m.tasks.length)
+ add(s,'span',m.name)
+ d.open=m.tasks.includes(next)||count(m.tasks)<m.tasks.length
+ for(const t of m.tasks){
+ if(t===next)add(box,'div',g.title+' › '+m.name+' › '+t[1])
+ const row=add(d,'section','')
+ add(row,t[0]?'s':t===next?'b':'span',(t[0]?'✓　':t===next?'→　':'○　')+t[1])
+ if(t[2])add(row,'p',t[2])
+ }
+ }
+}
+</script></html>
