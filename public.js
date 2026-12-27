@@ -59,7 +59,14 @@ function render(){
  })
  draw()
 }
+const collapsed=new Set(),storageKey='roadmap.fold.v1'
+try{for(const id of JSON.parse(localStorage.getItem(storageKey)||'[]'))collapsed.add(id)}catch{}
+function remember(t,closed){
+ if(closed)collapsed.add(t.id);else collapsed.delete(t.id)
+ try{localStorage.setItem(storageKey,JSON.stringify([...collapsed]))}catch{}
+}
 function branch(list,t,m,active){
+
  const tree=el(list,'div','','tree'),card=el(tree,'div','','node'),title=el(card,'div','','row')
  mark(title,t,m,active);el(title,'b',t.name,'name')
  const subs=t.subtasks||[],group={parent:t,owner:m,tasks:subs}
@@ -70,11 +77,30 @@ function branch(list,t,m,active){
  badge(meta,t,m)
  
  if(subs.length){
+ const toggle=btn(title,'',()=>{
+ const before=toggle.getBoundingClientRect(),board=tree.closest('.board')
+ remember(t,!collapsed.has(t.id))
+ display()
+ draw()
+ const after=toggle.getBoundingClientRect()
+ board.scrollLeft+=after.left-before.left
+ window.scrollBy(0,after.top-before.top)
+ },'mini')
+ toggle.style.cssText='color:#0969da;background:#f6f8fa;white-space:nowrap;font-size:12px;padding:3px 7px'
+ function display(){
+ const closed=collapsed.has(t.id)
+ toggle.textContent=closed?'▸ 展開':'▾ 收起'
+ toggle.setAttribute('aria-expanded',String(!closed))
+ toggle.setAttribute('aria-label',(closed?'展開':'收起')+t.name+'嘅子任務')
+ if(closed){if(tree.lastElementChild!==card)tree.lastElementChild.remove();return}
  const fork=el(tree,'div','','fork')
  for(const child of subs)branch(fork,child,group,active&&child===pick(subs))
  }
+ display()
+ }
 }
 function draw(){
+
  for(const svg of document.querySelectorAll('.graph svg')){
  const g=svg.parentElement,base=g.getBoundingClientRect()
  svg.replaceChildren()
