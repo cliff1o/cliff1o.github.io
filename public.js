@@ -7,30 +7,38 @@ function el(p,tag,text='',cls=''){
  const node=document.createElement(tag);node.textContent=text;node.className=cls;p.append(node);return node
 }
 function btn(p,text,fn,cls=''){const b=el(p,'button',text,cls);b.onclick=fn;return b}
+const states={pending:'Pending',dev:'In Development',review:'In Review',blocked:'Blocked',completed:'Completed'}
+function stateOf(o){return o.done?'completed':Object.hasOwn(states,o.state)&&o.state!=='completed'?o.state:'pending'}
+function pick(items=[]){return ['dev','review','pending','blocked'].map(k=>items.find(o=>stateOf(o)===k)).find(Boolean)}
+function badge(p,o,m){
+ const k=stateOf(o)
+ el(p,'span',states[k],'state '+k)
+}
+
 function mark(p,obj,m,next){
  const cls='dot '+(obj.done?'done':next?'next':'')
  const label=obj.done?'✓':''
  el(p,'span',label,cls)
 }
 function count(arr){return arr.filter(x=>x.done).length}
-function pathOf(t){return t?[t.name,...pathOf(t.subtasks?.find(s=>!s.done))]:[]}
+function pathOf(t){return t?[t.name,...pathOf(pick(t.subtasks))]:[]}
 function render(){
  const tabs=$('#tabs'),projects=$('#projects');tabs.replaceChildren();projects.replaceChildren()
  $('#stats').textContent=data.length+' 個項目'
  ;['全部',...data.map(g=>g.name)].forEach((n,i)=>btn(tabs,n,()=>{filter=i-1;render()},filter===i-1?'active':''))
  data.forEach((g,i)=>{
  if(filter!==-1&&filter!==i)return
- const a=el(projects,'article'),h=el(a,'header','','row'),tasks=g.steps.flatMap(m=>m.tasks),next=g.steps.find(m=>!m.done)
+ const a=el(projects,'article'),h=el(a,'header','','row'),tasks=g.steps.flatMap(m=>m.tasks),next=pick(g.steps)
  el(h,'h2',g.name);el(h,'small',count(g.steps)+' / '+g.steps.length+' Milestones')
  const progress=el(h,'progress','','push');progress.max=tasks.length||1;progress.value=count(tasks)
  el(h,'small',count(tasks)+' / '+tasks.length+' Tasks')
  const board=el(a,'div','','board')
  if(!g.steps.length)return el(board,'small','暫未公開里程碑')
- const first=next?.tasks.find(t=>!t.done)
+ const first=pick(next?.tasks)
  el(board,'aside',next?'下一步　'+next.name+(first?'　›　'+pathOf(first).join('　›　'):''):'✓ 全部完成')
  g.steps.forEach(m=>{
  const graph=el(board,'div','','graph'),left=el(graph,'section'),row=el(left,'div','','row')
- el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name')
+ el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name');badge(left,m,null)
  el(left,'small',count(m.tasks)+' / '+m.tasks.length+' Tasks')
  if(m.tasks.length){const list=el(graph,'div','','fork');m.tasks.forEach(t=>branch(list,t,m,t===first))}
  if(m.tasks.length)graph.append(document.createElementNS('http://www.w3.org/2000/svg','svg'))
@@ -45,11 +53,11 @@ function branch(list,t,m,active){
  const meta=el(card,'div','','row')
  if(active)el(meta,'small','下一步','focus')
  if(subs.length)el(meta,'small',count(subs)+' / '+subs.length+' 子任務')
- if(t.done)el(meta,'small','已完成')
+ badge(meta,t,m)
  
  if(subs.length){
  const fork=el(tree,'div','','fork')
- for(const child of subs)branch(fork,child,group,active&&child===subs.find(v=>!v.done))
+ for(const child of subs)branch(fork,child,group,active&&child===pick(subs))
  }
 }
 function draw(){
