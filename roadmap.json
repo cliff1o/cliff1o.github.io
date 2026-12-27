@@ -12,7 +12,17 @@
         "tasks": [
           {
             "name": "武器系統",
-            "done": false
+            "done": false,
+            "subtasks": [
+              {
+                "name": "研究槍代碼",
+                "done": false
+              },
+              {
+                "name": "生成自定義槍械 (Full control)",
+                "done": false
+              }
+            ]
           }
         ]
       }
