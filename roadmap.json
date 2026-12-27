@@ -93,13 +93,7 @@
               {
                 "name": "研究槍械代碼",
                 "done": false,
-                "subtasks": [
-                  {
-                    "name": "生成自定義槍械 (FULL CONTROL)",
-                    "done": false,
-                    "id": "6585aabe-8a01-4e52-a427-550e0f8f36be"
-                  }
-                ],
+                "subtasks": [],
                 "id": "79d755c0-60cf-426b-898e-d3ad851637ee"
               }
             ],
