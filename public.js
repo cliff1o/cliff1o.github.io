@@ -104,13 +104,17 @@ function viewport(board,m){
  const bar=el(board,'div','','tools row')
  const view=el(board,'div','','viewport'),stage=el(view,'div','','canvas'),graph=el(stage,'div','','graph')
  view.tabIndex=0;view.setAttribute('aria-label',m.name+' 任務圖')
- const state=views.get(m.id)||{z:1,x:0,y:0}
+ const storage='roadmap.camera.v1.'+m.id
+ let previous
+ try{const o=JSON.parse(localStorage.getItem(storage));if(o&&o.z>=.05&&o.z<=2.5&&[o.z,o.x,o.y].every(Number.isFinite))previous=o}catch{}
+ const state=views.get(m.id)||previous||{z:1,x:0,y:0}
+ function persist(){if(view.isConnected)try{localStorage.setItem(storage,JSON.stringify(state))}catch{}}
  views.set(m.id,state)
  let pad=0,drag=null
  function move(x,y=0){
  view.scrollLeft=Math.max(0,Math.min(view.scrollWidth-view.clientWidth,pad+x))
  view.scrollTop=Math.max(0,y)
- state.x=view.scrollLeft-pad;state.y=view.scrollTop
+ state.x=view.scrollLeft-pad;state.y=view.scrollTop;persist();persist()
  }
  function layout(){
  pad=Math.round(view.clientWidth*.55)
@@ -138,7 +142,7 @@ function viewport(board,m){
  tool('全圖','顯示全圖',()=>{state.z=Math.max(.05,Math.min(1,(view.clientWidth-4)/graph.offsetWidth,(innerHeight*.68)/graph.offsetHeight));state.x=state.y=0;layout()})
  tool('重設','重設',()=>{state.z=1;state.x=state.y=0;layout()})
  el(bar,'small','按住拖移 · 滾輪縮放')
- view.onscroll=()=>{state.x=view.scrollLeft-pad;state.y=view.scrollTop}
+ view.onscroll=()=>{state.x=view.scrollLeft-pad;state.y=view.scrollTop;persist();persist()}
  const control=e=>e.target.closest('button,select,input,textarea,a,option')
  view.addEventListener('wheel',e=>{
  if(control(e)||!e.deltaY||e.ctrlKey||e.metaKey||e.shiftKey)return
