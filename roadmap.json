@@ -1,7 +1,14 @@
 [
   {
     "name": "CS1.6",
-    "steps": []
+    "steps": [
+      {
+        "id": "91444eea-8ff4-4a5e-a42d-a6da4d425def",
+        "name": "Web Cs",
+        "done": false,
+        "tasks": []
+      }
+    ]
   },
   {
     "name": "CS2",
