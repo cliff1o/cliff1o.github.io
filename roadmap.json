@@ -47,7 +47,14 @@
                         "name": "Weapon Audio Event",
                         "done": false,
                         "brief": "開發 Legend Weapon Audio Event System，同現有 LgFire 整合。\n- 透過 Legend Weapon ID 自動選擇音效。\n- 每發附帶獨立序號及射擊時間。\n- 支援 JSON 設定多款開火音效。\n- 支援延遲補償及連射播放排程。\n- 保留第三身距離衰減及方向定位。\n- 防止 cl_lw 0/1 重複播放。\n- 原版武器維持現有音效機制。",
-                        "state": "dev"
+                        "state": "dev",
+                        "subtasks": [
+                          {
+                            "id": "5f926937-04da-45dc-b0e3-c56f0edc392d",
+                            "name": "Audio Mixer",
+                            "done": false
+                          }
+                        ]
                       }
                     ]
                   }
