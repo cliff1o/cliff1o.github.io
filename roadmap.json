@@ -75,7 +75,14 @@
                   {
                     "id": "a3c00c18-4b82-4b19-84db-84b68d3e10f9",
                     "name": "Player Model",
-                    "done": false
+                    "done": false,
+                    "subtasks": [
+                      {
+                        "id": "f2008202-c802-45f5-81f4-94a48cbfc71b",
+                        "name": "人物專用手",
+                        "done": false
+                      }
+                    ]
                   }
                 ]
               }
