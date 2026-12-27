@@ -11,6 +11,11 @@
             "id": "d9e3f890-0c35-42ab-b21a-19547ff7e76e",
             "name": "Server",
             "done": false
+          },
+          {
+            "id": "7da5dcc1-9daa-4734-b469-bcc80e76ecdf",
+            "name": "Client",
+            "done": false
           }
         ]
       }
