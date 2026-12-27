@@ -63,6 +63,7 @@ function branch(list,t,m,active){
  const tree=el(list,'div','','tree'),card=el(tree,'div','','node'),title=el(card,'div','','row')
  mark(title,t,m,active);el(title,'b',t.name,'name')
  const subs=t.subtasks||[],group={parent:t,owner:m,tasks:subs}
+ if(t.brief){const desc=el(card,'p',t.brief);desc.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:10px 0 0;line-height:1.6'}
  const meta=el(card,'div','','row')
  if(active)el(meta,'small','下一步','focus')
  if(subs.length)el(meta,'small',count(subs)+' / '+subs.length+' 子任務')
