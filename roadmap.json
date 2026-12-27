@@ -95,7 +95,7 @@
                 "done": false,
                 "subtasks": [],
                 "id": "79d755c0-60cf-426b-898e-d3ad851637ee",
-                "brief": "第一把槍械原型"
+                "brief": "第一把槍械原型\nV模, W模, 擊殺HUD, 自定義para (recoil , dmg, spread 等)"
               }
             ],
             "id": "8fe4dc44-1781-4bd5-97c7-9465d5e27641"
