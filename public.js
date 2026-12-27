@@ -50,7 +50,7 @@ function render(){
  const first=pick(next?.tasks)
  el(board,'aside',next?'下一步　'+next.name+(first?'　›　'+pathOf(first).join('　›　'):''):'✓ 全部完成')
  g.steps.forEach(m=>{
- const graph=el(board,'div','','graph'),left=el(graph,'section'),row=el(left,'div','','row')
+ const graph=viewport(board,m),left=el(graph,'section'),row=el(left,'div','','row')
  el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name');if(m.brief){const p=el(left,'p',m.brief);p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:10px 0 0;line-height:1.6'}badge(left,m,null)
  el(left,'small',count(m.tasks)+' / '+m.tasks.length+' Tasks')
  if(m.tasks.length){const list=el(graph,'div','','fork');m.tasks.forEach(t=>branch(list,t,m,t===first))}
@@ -78,13 +78,13 @@ function branch(list,t,m,active){
  
  if(subs.length){
  const toggle=btn(title,'',()=>{
- const before=toggle.getBoundingClientRect(),board=tree.closest('.board')
+ const before=toggle.getBoundingClientRect(),board=tree.closest('.viewport')
  remember(t,!collapsed.has(t.id))
  display()
  draw()
  const after=toggle.getBoundingClientRect()
  board.scrollLeft+=after.left-before.left
- window.scrollBy(0,after.top-before.top)
+ board.scrollTop+=after.top-before.top
  },'mini')
  toggle.style.cssText='color:#0969da;background:#f6f8fa;white-space:nowrap;font-size:12px;padding:3px 7px'
  function display(){
@@ -99,11 +99,72 @@ function branch(list,t,m,active){
  display()
  }
 }
+const views=new Map()
+function viewport(board,m){
+ const bar=el(board,'div','','tools row')
+ const view=el(board,'div','','viewport'),stage=el(view,'div','','canvas'),graph=el(stage,'div','','graph')
+ view.tabIndex=0;view.setAttribute('aria-label',m.name+' 任務圖')
+ const state=views.get(m.id)||{z:1,x:0,y:0}
+ views.set(m.id,state)
+ let pad=0,drag=null
+ function move(x,y=0){
+ view.scrollLeft=Math.max(0,Math.min(view.scrollWidth-view.clientWidth,pad+x))
+ view.scrollTop=Math.max(0,y)
+ state.x=view.scrollLeft-pad;state.y=view.scrollTop
+ }
+ function layout(){
+ pad=Math.round(view.clientWidth*.55)
+ const w=graph.offsetWidth*state.z,h=graph.offsetHeight*state.z
+ stage.style.width=Math.ceil(Math.max(view.clientWidth,w)+2*pad)+'px'
+ stage.style.height=Math.ceil(h)+'px'
+ graph.style.left=pad+'px';graph.style.transform='scale('+state.z+')'
+ readout.textContent=Math.round(state.z*100)+'%'
+ move(state.x,state.y)
+ }
+ function zoom(z,x=view.clientWidth/2,y=view.clientHeight/2){
+ z=Math.max(.25,Math.min(2.5,z))
+ const ratio=z/state.z
+ state.x=(view.scrollLeft-pad+x)*ratio-x;state.y=(view.scrollTop+y)*ratio-y
+ state.z=z;layout()
+ }
+ function tool(label,desc,fn){
+ const b=btn(bar,label,fn);b.title=desc;b.setAttribute('aria-label',desc);return b
+ }
+ tool('←','向左移',()=>move(state.x-view.clientWidth*.45,state.y))
+ tool('→','向右移',()=>move(state.x+view.clientWidth*.45,state.y))
+ tool('−','縮細',()=>zoom(state.z/1.2))
+ const readout=el(bar,'b','100%')
+ tool('＋','放大',()=>zoom(state.z*1.2))
+ tool('全圖','顯示全圖',()=>{state.z=Math.max(.05,Math.min(1,(view.clientWidth-4)/graph.offsetWidth,(innerHeight*.68)/graph.offsetHeight));state.x=state.y=0;layout()})
+ tool('重設','重設',()=>{state.z=1;state.x=state.y=0;layout()})
+ el(bar,'small','按住拖移 · 滾輪縮放')
+ view.onscroll=()=>{state.x=view.scrollLeft-pad;state.y=view.scrollTop}
+ const control=e=>e.target.closest('button,select,input,textarea,a,option')
+ view.addEventListener('wheel',e=>{
+ if(control(e)||!e.deltaY||e.ctrlKey||e.metaKey||e.shiftKey)return
+ e.preventDefault()
+ const r=view.getBoundingClientRect()
+ zoom(state.z*Math.exp(-Math.sign(e.deltaY)*Math.min(.24,Math.abs(e.deltaY)*(e.deltaMode?.06:.002))),e.clientX-r.left,e.clientY-r.top)
+ },{passive:false})
+ view.onpointerdown=e=>{
+ if(e.button!==0||control(e)||e.pointerType==='touch')return
+ const r=view.getBoundingClientRect()
+ if(e.clientX-r.left>=view.clientWidth||e.clientY-r.top>=view.clientHeight)return
+ drag={id:e.pointerId,x:e.clientX+view.scrollLeft-pad,y:e.clientY+view.scrollTop}
+ view.setPointerCapture(e.pointerId);view.classList.add('moving');e.preventDefault()
+ }
+ view.onpointermove=e=>{if(drag?.id===e.pointerId)move(drag.x-e.clientX,drag.y-e.clientY)}
+ view.onlostpointercapture=view.onpointercancel=view.onpointerup=()=>{drag=null;view.classList.remove('moving')}
+ view.layout=layout
+ return graph
+}
+
 function draw(){
+ for(const view of document.querySelectorAll('.viewport'))view.layout()
 
  for(const svg of document.querySelectorAll('.graph svg')){
  const g=svg.parentElement,base=g.getBoundingClientRect()
- svg.replaceChildren()
+ svg.setAttribute('viewBox','0 0 '+base.width+' '+base.height);svg.replaceChildren()
  function shape(tag,props){
  const e=document.createElementNS(svg.namespaceURI,tag)
  for(const [k,v] of Object.entries(props))e.setAttribute(k,v)
