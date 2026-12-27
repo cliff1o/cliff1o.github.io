@@ -28,7 +28,14 @@
               {
                 "id": "7eb28866-c20a-4836-87ed-3923535b3363",
                 "name": "Xash3D",
-                "done": false
+                "done": false,
+                "subtasks": [
+                  {
+                    "id": "83e0ae56-5a40-49c1-be84-5f53d7e6d784",
+                    "name": "Weapon System",
+                    "done": false
+                  }
+                ]
               }
             ]
           },
