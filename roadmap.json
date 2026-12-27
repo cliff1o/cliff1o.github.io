@@ -15,7 +15,14 @@
               {
                 "id": "6b2630e6-f0b8-4bbd-a7d1-2e1a240d535a",
                 "name": "Module",
-                "done": false
+                "done": false,
+                "subtasks": [
+                  {
+                    "id": "63ace587-b21a-4faf-8096-7be856a9cfa5",
+                    "name": "Weapon Sys",
+                    "done": false
+                  }
+                ]
               }
             ]
           },
