@@ -22,7 +22,8 @@
                     "name": "Adapter",
                     "done": false
                   }
-                ]
+                ],
+                "state": "dev"
               },
               {
                 "id": "7eb28866-c20a-4836-87ed-3923535b3363",
