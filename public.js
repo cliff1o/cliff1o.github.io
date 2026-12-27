@@ -13,21 +13,6 @@ function mark(p,obj,m,next){
  el(p,'span',label,cls)
 }
 function count(arr){return arr.filter(x=>x.done).length}
-function children(card,t,m,active){
- const subs=t.subtasks||[],group={parent:t,owner:m,tasks:subs}
- 
- if(subs.length){
- const box=el(card,'div');box.style.cssText='width:100%;border-left:2px solid #d1d9e0;min-width:0;overflow-wrap:anywhere;padding:10px 0 0 14px'
- el(box,'small','子任務　'+count(subs)+' / '+subs.length)
- for(const s of subs){
- const line=el(box,'div','','row');line.style.marginTop='10px'
- mark(line,s,group,active&&s===subs.find(v=>!v.done));el(line,'span',s.name,'name');children(line,s,group,active&&s===subs.find(v=>!v.done))
- 
- }
- }
-
- 
-}
 function pathOf(t){return t?[t.name,...pathOf(t.subtasks?.find(s=>!s.done))]:[]}
 function render(){
  const tabs=$('#tabs'),projects=$('#projects');tabs.replaceChildren();projects.replaceChildren()
@@ -47,29 +32,49 @@ function render(){
  const graph=el(board,'div','','graph'),left=el(graph,'section'),row=el(left,'div','','row')
  el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name')
  el(left,'small',count(m.tasks)+' / '+m.tasks.length+' Tasks')
- const list=el(graph,'div','','list')
- m.tasks.forEach(t=>{
- const card=el(list,'div','','card row');mark(card,t,m,t===first);el(card,'b',t.name,'name')
- if(t===first)el(card,'small','下一步')
- children(card,t,m,t===first)
- })
+ if(m.tasks.length){const list=el(graph,'div','','fork');m.tasks.forEach(t=>branch(list,t,m,t===first))}
  if(m.tasks.length)graph.append(document.createElementNS('http://www.w3.org/2000/svg','svg'))
  })
  })
  draw()
 }
+function branch(list,t,m,active){
+ const tree=el(list,'div','','tree'),card=el(tree,'div','','node'),title=el(card,'div','','row')
+ mark(title,t,m,active);el(title,'b',t.name,'name')
+ const subs=t.subtasks||[],group={parent:t,owner:m,tasks:subs}
+ const meta=el(card,'div','','row')
+ if(active)el(meta,'small','下一步','focus')
+ if(subs.length)el(meta,'small',count(subs)+' / '+subs.length+' 子任務')
+ if(t.done)el(meta,'small','已完成')
+ 
+ if(subs.length){
+ const fork=el(tree,'div','','fork')
+ for(const child of subs)branch(fork,child,group,active&&child===subs.find(v=>!v.done))
+ }
+}
 function draw(){
- document.querySelectorAll('.graph svg').forEach(svg=>{
- const g=svg.parentElement,l=g.querySelector('section'),x=l.offsetWidth,y=l.offsetTop+l.offsetHeight/2
+ for(const svg of document.querySelectorAll('.graph svg')){
+ const g=svg.parentElement,base=g.getBoundingClientRect()
  svg.replaceChildren()
- for(const c of g.querySelectorAll('.card')){
- const a=c.offsetLeft,b=c.offsetTop+c.offsetHeight/2,k=(x+a)/2
- for(const [tag,attrs] of [['path',{d:'M'+x+' '+y+' C'+k+' '+y+' '+k+' '+y+' '+k+' '+((b+y)/2)+' S'+k+' '+b+' '+a+' '+b,stroke:'#c9d3de',fill:'none'}],['circle',{cx:a,cy:b}],['circle',{cx:x,cy:y}]]){
+ function shape(tag,props){
  const e=document.createElementNS(svg.namespaceURI,tag)
- Object.entries({fill:'#59636e',stroke:'white','stroke-width':3,r:6,...attrs}).forEach(([n,v])=>e.setAttribute(n,v));svg.append(e)
+ for(const [k,v] of Object.entries(props))e.setAttribute(k,v)
+ svg.append(e)
+ }
+ for(const fork of g.querySelectorAll('.fork')){
+ const from=fork.previousElementSibling.getBoundingClientRect(),x=from.right-base.left,y=from.top-base.top+from.height/2
+ for(const child of fork.children){
+ const to=child.firstElementChild.getBoundingClientRect(),a=to.left-base.left,b=to.top-base.top+to.height/2,k=(x+a)/2
+ shape('path',{d:'M'+x+' '+y+' C'+k+' '+y+' '+k+' '+y+' '+k+' '+(y+b)/2+' S'+k+' '+b+' '+a+' '+b,stroke:'#becbda','stroke-width':2.5,fill:'none'})
  }
  }
- })
+ for(const n of g.querySelectorAll('.node,section')){
+ const r=n.getBoundingClientRect()
+ for(const cx of [n.matches('.node')?r.left:null,n.nextElementSibling?.matches('.fork')?r.right:null]){
+ if(cx!==null)shape('circle',{cx:cx-base.left,cy:r.top-base.top+r.height/2,r:5.5,fill:'#59636e',stroke:'white','stroke-width':2})
+ }
+ }
+ }
 }
 window.addEventListener('resize',draw)
 
