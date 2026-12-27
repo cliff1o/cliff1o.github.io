@@ -5,7 +5,18 @@
   },
   {
     "name": "CS2",
-    "steps": []
+    "steps": [
+      {
+        "name": "Zombie Mode",
+        "done": false,
+        "tasks": [
+          {
+            "name": "武器系統",
+            "done": false
+          }
+        ]
+      }
+    ]
   },
   {
     "name": "Roblox",
