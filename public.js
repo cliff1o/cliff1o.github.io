@@ -13,6 +13,22 @@ function mark(p,obj,m,next){
  el(p,'span',label,cls)
 }
 function count(arr){return arr.filter(x=>x.done).length}
+function children(card,t,m,active){
+ const subs=t.subtasks||[],group={parent:t,owner:m,tasks:subs}
+ 
+ if(subs.length){
+ const box=el(card,'div');box.style.cssText='width:100%;border-left:2px solid #d1d9e0;min-width:0;overflow-wrap:anywhere;padding:10px 0 0 14px'
+ el(box,'small','子任務　'+count(subs)+' / '+subs.length)
+ for(const s of subs){
+ const line=el(box,'div','','row');line.style.marginTop='10px'
+ mark(line,s,group,active&&s===subs.find(v=>!v.done));el(line,'span',s.name,'name');children(line,s,group,active&&s===subs.find(v=>!v.done))
+ 
+ }
+ }
+
+ 
+}
+function pathOf(t){return t?[t.name,...pathOf(t.subtasks?.find(s=>!s.done))]:[]}
 function render(){
  const tabs=$('#tabs'),projects=$('#projects');tabs.replaceChildren();projects.replaceChildren()
  $('#stats').textContent=data.length+' 個項目'
@@ -26,7 +42,7 @@ function render(){
  const board=el(a,'div','','board')
  if(!g.steps.length)return el(board,'small','暫未公開里程碑')
  const first=next?.tasks.find(t=>!t.done)
- el(board,'aside',next?'下一步　'+next.name+(first?'　›　'+first.name+(first.subtasks?.find(s=>!s.done)?'　›　'+first.subtasks.find(s=>!s.done).name:''):''):'✓ 全部完成')
+ el(board,'aside',next?'下一步　'+next.name+(first?'　›　'+pathOf(first).join('　›　'):''):'✓ 全部完成')
  g.steps.forEach(m=>{
  const graph=el(board,'div','','graph'),left=el(graph,'section'),row=el(left,'div','','row')
  el(left,'span','Milestone','label');mark(row,m,null,m===next);el(row,'b',m.name,'name')
@@ -35,18 +51,7 @@ function render(){
  m.tasks.forEach(t=>{
  const card=el(list,'div','','card row');mark(card,t,m,t===first);el(card,'b',t.name,'name')
  if(t===first)el(card,'small','下一步')
- const subs=t.subtasks||[],group={parent:t,owner:m,tasks:subs}
- 
- if(subs.length){
- const box=el(card,'div');box.style.cssText='width:100%;border-top:1px solid #d1d9e0;padding:10px 0 0 14px'
- el(box,'small','子任務　'+count(subs)+' / '+subs.length)
- for(const s of subs){
- const line=el(box,'div','','row');line.style.marginTop='10px'
- mark(line,s,group,t===first&&s===subs.find(v=>!v.done));el(line,'span',s.name,'name')
- 
- }
- }
-
+ children(card,t,m,t===first)
  })
  if(m.tasks.length)graph.append(document.createElementNS('http://www.w3.org/2000/svg','svg'))
  })
@@ -68,5 +73,5 @@ function draw(){
 }
 window.addEventListener('resize',draw)
 
-fetch('roadmap.json?v=9c1cb84',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v;render();notice.textContent=''}).catch(()=>notice.textContent='載入失敗，請重新整理')
+fetch('roadmap.json?v=nested1',{cache:'no-store'}).then(r=>r.json()).then(v=>{data=v;render();notice.textContent=''}).catch(()=>notice.textContent='載入失敗，請重新整理')
 })()
