@@ -6,7 +6,13 @@
         "id": "91444eea-8ff4-4a5e-a42d-a6da4d425def",
         "name": "Web Cs",
         "done": false,
-        "tasks": []
+        "tasks": [
+          {
+            "id": "d9e3f890-0c35-42ab-b21a-19547ff7e76e",
+            "name": "Server",
+            "done": false
+          }
+        ]
       }
     ]
   },
