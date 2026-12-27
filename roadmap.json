@@ -1,0 +1,51 @@
+[
+  {
+    "name": "CS1.6",
+    "steps": []
+  },
+  {
+    "name": "CS2",
+    "steps": []
+  },
+  {
+    "name": "Roblox",
+    "steps": []
+  },
+  {
+    "name": "建立個人開發手記",
+    "steps": [
+      {
+        "name": "01　公開進度頁",
+        "done": true,
+        "tasks": [
+          {
+            "name": "設計目標同里程碑版面",
+            "done": true
+          },
+          {
+            "name": "自動計算進度同顯示下一步",
+            "done": true
+          },
+          {
+            "name": "確認 GitHub Pages 公開連結可以開啟",
+            "done": true
+          }
+        ]
+      },
+      {
+        "name": "02　開始記錄開發工作",
+        "done": false,
+        "tasks": [
+          {
+            "name": "加入第一個開發項目同交付目標",
+            "done": false
+          },
+          {
+            "name": "將目標拆成可以逐項完成嘅任務",
+            "done": false
+          }
+        ]
+      }
+    ]
+  }
+]
