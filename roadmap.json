@@ -40,7 +40,14 @@
                         "name": "Weapon Fire Event",
                         "done": false,
                         "state": "dev",
-                        "brief": "槍火"
+                        "brief": "槍火",
+                        "subtasks": [
+                          {
+                            "id": "f0c65ac2-8e35-4453-97fd-a4093e6b3b8a",
+                            "name": "彈道",
+                            "done": false
+                          }
+                        ]
                       },
                       {
                         "id": "6f9f61a3-ef56-48ef-bcd0-43b96d1d0641",
