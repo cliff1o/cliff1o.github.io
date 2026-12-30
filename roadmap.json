@@ -79,7 +79,7 @@
                     "subtasks": [
                       {
                         "id": "f2008202-c802-45f5-81f4-94a48cbfc71b",
-                        "name": "人物專用手",
+                        "name": "Player",
                         "done": false,
                         "subtasks": []
                       },
