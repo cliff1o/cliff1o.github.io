@@ -92,7 +92,14 @@
                           {
                             "id": "1386b5ed-f2b6-440e-a7f4-65202e9f7fcb",
                             "name": "殭屍手",
-                            "done": false
+                            "done": false,
+                            "subtasks": [
+                              {
+                                "id": "251a7ad6-6124-4cb6-ad8c-0c541b9c6587",
+                                "name": "要求隱藏手",
+                                "done": false
+                              }
+                            ]
                           }
                         ]
                       }
